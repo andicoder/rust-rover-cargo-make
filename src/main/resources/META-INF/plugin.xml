@@ -1,0 +1,28 @@
+<idea-plugin>
+    <id>com.github.cargomake</id>
+    <name>Cargo Make Runner</name>
+    <vendor>Your Name</vendor>
+
+    <description><![CDATA[
+    Run cargo-make tasks directly from RustRover with a custom run configuration.
+    <br><br>
+    <a href="https://github.com/sagiegurari/cargo-make">cargo-make</a> is a Rust task runner
+    that uses Makefile.toml to define tasks.
+    <br><br>
+    Features:
+    <ul>
+        <li>Run any cargo-make task</li>
+        <li>Configure task arguments</li>
+        <li>Set profiles (development, production, etc.)</li>
+        <li>Define environment variables</li>
+        <li>Specify custom Makefile.toml location</li>
+    </ul>
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <configurationType implementation="com.github.cargomake.runconfig.CargoMakeConfigurationType"/>
+        <runConfigurationProducer implementation="com.github.cargomake.runconfig.CargoMakeRunConfigurationProducer"/>
+    </extensions>
+</idea-plugin>

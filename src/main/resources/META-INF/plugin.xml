@@ -26,5 +26,7 @@
                 implementation="com.github.cargomake.CargoMakeConfigurationType"/>
         <runConfigurationProducer
                 implementation="com.github.cargomake.CargoMakeRunConfigurationProducer"/>
+        <programRunner
+                implementation="com.github.cargomake.CargoMakeProgramRunner"/>
     </extensions>
 </idea-plugin>

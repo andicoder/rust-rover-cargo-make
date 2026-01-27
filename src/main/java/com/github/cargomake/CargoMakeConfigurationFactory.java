@@ -16,14 +16,13 @@ public class CargoMakeConfigurationFactory extends ConfigurationFactory {
 
     @Override
     public @NotNull String getId() {
-        return CargoMakeConfigurationType.ID;
+        return "CargoMakeConfigurationFactory";
     }
 
     @NotNull
     @Override
-    public RunConfiguration createTemplateConfiguration(
-            @NotNull Project project) {
-        return new CargoMakeConfiguration(project, this, "CargoMake");
+    public RunConfiguration createTemplateConfiguration(@NotNull Project project) {
+        return new CargoMakeConfiguration(project, this, "Cargo Make");
     }
 
     @Nullable
@@ -31,5 +30,4 @@ public class CargoMakeConfigurationFactory extends ConfigurationFactory {
     public Class<? extends BaseState> getOptionsClass() {
         return CargoMakeConfigurationOptions.class;
     }
-
 }

@@ -24,5 +24,7 @@
     <extensions defaultExtensionNs="com.intellij">
         <configurationType
                 implementation="com.github.cargomake.CargoMakeConfigurationType"/>
+        <runConfigurationProducer
+                implementation="com.github.cargomake.CargoMakeRunConfigurationProducer"/>
     </extensions>
 </idea-plugin>

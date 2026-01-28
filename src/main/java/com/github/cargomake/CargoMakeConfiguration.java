@@ -8,6 +8,8 @@ import com.intellij.openapi.project.Project;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.io.File;
+
 public class CargoMakeConfiguration extends RunConfigurationBase<CargoMakeConfigurationOptions> {
 
     protected CargoMakeConfiguration(Project project,
@@ -78,6 +80,14 @@ public class CargoMakeConfiguration extends RunConfigurationBase<CargoMakeConfig
         getOptions().setAllowPrivate(allowPrivate);
     }
 
+    public String getDebugBinaryPath() {
+        return getOptions().getDebugBinaryPath();
+    }
+
+    public void setDebugBinaryPath(String debugBinaryPath) {
+        getOptions().setDebugBinaryPath(debugBinaryPath);
+    }
+
     @NotNull
     @Override
     public SettingsEditor<? extends RunConfiguration> getConfigurationEditor() {
@@ -95,6 +105,22 @@ public class CargoMakeConfiguration extends RunConfigurationBase<CargoMakeConfig
     public void checkConfiguration() throws RuntimeConfigurationException {
         if (getTask().isBlank()) {
             throw new RuntimeConfigurationError("Task name is not specified");
+        }
+
+        String debugBinaryPath = getDebugBinaryPath();
+        if (!debugBinaryPath.isBlank()) {
+            File binaryFile = new File(debugBinaryPath);
+            if (!binaryFile.exists()) {
+                throw new RuntimeConfigurationWarning(
+                    "Debug binary does not exist: " + debugBinaryPath +
+                    ". It will be built when you run the task."
+                );
+            }
+            if (!binaryFile.canExecute()) {
+                throw new RuntimeConfigurationWarning(
+                    "Debug binary is not executable: " + debugBinaryPath
+                );
+            }
         }
     }
 }

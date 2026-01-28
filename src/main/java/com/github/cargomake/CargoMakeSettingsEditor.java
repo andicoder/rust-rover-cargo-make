@@ -34,6 +34,7 @@ public class CargoMakeSettingsEditor extends SettingsEditor<CargoMakeConfigurati
     private final TextFieldWithBrowseButton workingDirectoryField = new TextFieldWithBrowseButton();
     private final JBTextField environmentVariablesField = new JBTextField();
     private final JBCheckBox allowPrivateCheckbox = new JBCheckBox("Allow private tasks");
+    private final TextFieldWithBrowseButton debugBinaryPathField = new TextFieldWithBrowseButton();
     private final JPanel myPanel;
 
     @SuppressWarnings("deprecation")
@@ -55,6 +56,13 @@ public class CargoMakeSettingsEditor extends SettingsEditor<CargoMakeConfigurati
                 "Select the working directory for the cargo-make task",
                 project,
                 FileChooserDescriptorFactory.createSingleFolderDescriptor()
+        );
+
+        debugBinaryPathField.addBrowseFolderListener(
+                "Select Debug Binary",
+                "Select the binary executable to debug (usually in target/debug/ or target/release/)",
+                project,
+                FileChooserDescriptorFactory.createSingleFileDescriptor()
         );
 
         DocumentListener makefileDocListener = new DocumentListener() {
@@ -97,6 +105,8 @@ public class CargoMakeSettingsEditor extends SettingsEditor<CargoMakeConfigurati
                 .addComponentToRightColumn(new JBLabel("Format: VAR1=value1;VAR2=value2"))
                 .addComponent(allowPrivateCheckbox)
                 .addComponentToRightColumn(new JBLabel("Allow running private tasks (prefixed with underscore)"))
+                .addLabeledComponent("Debug binary:", debugBinaryPathField)
+                .addComponentToRightColumn(new JBLabel("Path to binary for debugging (leave empty to disable debugging)"))
                 .getPanel();
     }
 
@@ -170,6 +180,7 @@ public class CargoMakeSettingsEditor extends SettingsEditor<CargoMakeConfigurati
         argumentsField.setText(configuration.getArguments());
         profileField.setText(configuration.getProfile());
         environmentVariablesField.setText(configuration.getEnvironmentVariables());
+        debugBinaryPathField.setText(configuration.getDebugBinaryPath());
     }
 
     @Override
@@ -182,6 +193,7 @@ public class CargoMakeSettingsEditor extends SettingsEditor<CargoMakeConfigurati
         configuration.setWorkingDirectory(workingDirectoryField.getText());
         configuration.setEnvironmentVariables(environmentVariablesField.getText());
         configuration.setAllowPrivate(allowPrivateCheckbox.isSelected());
+        configuration.setDebugBinaryPath(debugBinaryPathField.getText());
     }
 
     @NotNull

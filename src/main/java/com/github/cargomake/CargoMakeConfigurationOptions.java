@@ -26,6 +26,9 @@ public class CargoMakeConfigurationOptions extends RunConfigurationOptions {
     private final StoredProperty<Boolean> myAllowPrivate =
             property(false).provideDelegate(this, "allowPrivate");
 
+    private final StoredProperty<String> myDebugBinaryPath =
+            string("").provideDelegate(this, "debugBinaryPath");
+
     public String getTask() {
         String value = myTask.getValue(this);
         return value != null ? value : "";
@@ -86,5 +89,14 @@ public class CargoMakeConfigurationOptions extends RunConfigurationOptions {
 
     public void setAllowPrivate(boolean allowPrivate) {
         myAllowPrivate.setValue(this, allowPrivate);
+    }
+
+    public String getDebugBinaryPath() {
+        String value = myDebugBinaryPath.getValue(this);
+        return value != null ? value : "";
+    }
+
+    public void setDebugBinaryPath(String debugBinaryPath) {
+        myDebugBinaryPath.setValue(this, debugBinaryPath);
     }
 }
